@@ -1,0 +1,19 @@
+subscription_id = "DEINE-SUBSCRIPTION-ID-HIER"
+location        = "westeurope"
+environment     = "dev"
+project_name    = "workshop"
+
+address_space = ["10.0.0.0/16"]
+subnet_prefixes = {
+  "workload"   = "10.0.1.0/24"
+  "management" = "10.0.2.0/24"
+}
+
+vm_size              = "Standard_B2s"
+admin_username       = "azureadmin"
+admin_ssh_public_key = "ssh-rsa AAAA... dein-schluessel"
+enable_public_ip     = false
+
+common_tags = {
+  "Projekt" = "Azure Migration Workshop"
+}

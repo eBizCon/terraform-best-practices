@@ -1,0 +1,19 @@
+subscription_id = "DEINE-SUBSCRIPTION-ID-HIER"
+location        = "westeurope"
+environment     = "dev"
+project_name    = "workshop"
+
+sku_name          = "B1"
+docker_image_name = "mcr.microsoft.com/k8se/quickstart:latest"
+health_check_path = ""
+
+enable_monitoring  = false
+enable_autoscaling = false
+autoscale_min_count = 1
+autoscale_max_count = 3
+
+ip_restrictions = {}
+
+common_tags = {
+  "Projekt" = "Azure Migration Workshop"
+}

@@ -1,0 +1,17 @@
+subscription_id = "DEINE-SUBSCRIPTION-ID-HIER"
+location        = "westeurope"
+environment     = "dev"
+project_name    = "workshop"
+
+account_replication_type = "LRS"
+
+containers = {
+  "data"   = { access_type = "private" }
+  "public" = { access_type = "blob" }
+}
+
+enable_versioning = false
+
+common_tags = {
+  "Projekt" = "Azure Migration Workshop"
+}
