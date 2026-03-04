@@ -1,6 +1,7 @@
 locals {
   environment = terraform.workspace != "default" ? terraform.workspace : var.environment
-  name_prefix = "${var.project_name}-${local.environment}"
+  suffix      = random_string.suffix.result
+  name_prefix = "${var.project_name}-${local.environment}-${local.suffix}"
 
   default_tags = {
     Environment = local.environment
@@ -11,5 +12,5 @@ locals {
 
   tags = merge(local.default_tags, var.common_tags)
 
-  storage_account_name = "st${var.project_name}${local.environment}"
+  storage_account_name = "st${var.project_name}${local.environment}${local.suffix}"
 }

@@ -1,6 +1,7 @@
 locals {
   environment = terraform.workspace != "default" ? terraform.workspace : var.environment
-  name_prefix = "${var.project_name}-${local.environment}"
+  suffix      = random_string.suffix.result
+  name_prefix = "${var.project_name}-${local.environment}-${local.suffix}"
 
   default_tags = {
     Environment = local.environment

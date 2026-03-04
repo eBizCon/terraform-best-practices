@@ -6,7 +6,7 @@ variable "subscription_id" {
 variable "location" {
   description = "Azure Region"
   type        = string
-  default     = "westeurope"
+  default     = "germanywestcentral"
 }
 
 variable "environment" {
