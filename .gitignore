@@ -14,3 +14,4 @@ terraform.rc
 *.plan
 .terraform.lock.hcl
 .task
+**/.DS_Store

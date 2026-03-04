@@ -2,8 +2,6 @@
 
 Dieses Repository dient als **Lern- und Referenzprojekt** für den Azure Cloud Migration Workshop. Es enthält **wiederverwendbare Module** und **eigenständige Samples**, die verschiedene Azure-Szenarien abdecken.
 
-> **Zielgruppe:** Sysadmins mit wenig bis keiner IaC-Erfahrung
-
 ---
 
 ## 📋 Drei Szenarien
