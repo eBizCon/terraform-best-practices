@@ -15,7 +15,8 @@ Deployt einen **Azure App Service** mittels Terraform möglichst produktivnah. N
 - Günstiger Kostenplan verwenden (Empfehlung: **B1**)
 - Alles **ausschließlich über Terraform** – das Azure Portal dient nur zur Kontrolle
 - Orientiert euch an der Projektstruktur aus dem Workshop (`samples/`, `modules/`)
-- **Referenzlösung:** `samples/appservice/` zeigt eine vollständige Implementierung
+- **Startpunkt:** `samples/quickstart/` – alles in einer Datei, sofort lauffähig
+- **Referenzlösung:** `samples/appservice/` zeigt das Zielbild (strukturiert + Module)
 
 ---
 
@@ -130,62 +131,21 @@ Es gibt keine "richtige" Lösung – es geht darum, Terraform hands-on zu erlebe
 
 ---
 
-## Quick-Start Template
+## Quick-Start
 
-Falls ihr nicht bei Null anfangen wollt, hier ein Startpunkt:
+Falls ihr nicht bei Null anfangen wollt:
 
-```hcl
-# versions.tf
-terraform {
-  required_version = ">= 1.9.0"
-
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 4.14"
-    }
-  }
-}
-
-# providers.tf
-provider "azurerm" {
-  subscription_id = var.subscription_id
-  features {}
-}
-
-# variables.tf
-variable "subscription_id" {
-  description = "Azure Subscription ID"
-  type        = string
-}
-
-variable "location" {
-  description = "Azure Region"
-  type        = string
-  default     = "westeurope"
-}
-
-variable "project_name" {
-  description = "Projektname für Ressourcen-Benennung"
-  type        = string
-  default     = "hackathon"
-}
-
-# main.tf
-resource "azurerm_resource_group" "main" {
-  name     = "rg-${var.project_name}"
-  location = var.location
-}
-
-# TODO: App Service Plan erstellen
-# TODO: App Service erstellen
-
-# outputs.tf
-output "resource_group_name" {
-  value = azurerm_resource_group.main.name
-}
-
-# TODO: App Service URL ausgeben
+```bash
+cd samples/quickstart
+cp terraform.tfvars.example terraform.tfvars
+# → subscription_id eintragen
+terraform init
+terraform apply
 ```
+
+Dort liegt **alles in einer einzigen `main.tf`** – Provider, Variablen, Ressourcen, Outputs.
+Schaut euch die Datei an und baut sie schrittweise aus (Variablen auslagern, Locals nutzen, Module extrahieren).
+
+Das **Zielbild** findet ihr in `samples/appservice/` – sauber aufgeteilt und modularisiert.
 
 **Viel Erfolg! 🎯**

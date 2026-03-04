@@ -110,21 +110,6 @@ terraform graph | dot -Tpng > graph.png   # Dependency-Graph visualisieren
 
 ---
 
-## Nützliche Azure CLI Befehle
-
-```bash
-az login                                  # Bei Azure anmelden
-az account list -o table                  # Subscriptions anzeigen
-az account set --subscription "ID"        # Subscription wechseln
-az account show --query id -o tsv         # Aktuelle Subscription ID
-
-az group list -o table                    # Resource Groups anzeigen
-az webapp list -o table                   # App Services anzeigen
-az vm list -o table                       # VMs anzeigen
-```
-
----
-
 ## Häufige Fehlermeldungen
 
 | Fehler                                               | Ursache                                   | Lösung                                    |

@@ -1,0 +1,45 @@
+version: "3"
+
+vars:
+  DOCS_DIR: docs
+  PANDOC_OPTS: >-
+    --pdf-engine=xelatex
+    -V geometry:margin=2.5cm
+    -V mainfont="Helvetica"
+    -V monofont="Menlo"
+    -V fontsize=11pt
+    -V colorlinks=true
+    -V linkcolor=blue
+    -V urlcolor=blue
+
+tasks:
+  default:
+    desc: Alle PDFs generieren
+    cmds:
+      - task: pdf:all
+
+  pdf:all:
+    desc: Alle PDFs generieren
+    cmds:
+      - task: pdf:aufgabe
+      - task: pdf:cheatsheet
+
+  pdf:aufgabe:
+    desc: AUFGABE.md als PDF generieren
+    sources:
+      - AUFGABE.md
+    generates:
+      - "{{.DOCS_DIR}}/AUFGABE.pdf"
+    cmds:
+      - mkdir -p {{.DOCS_DIR}}
+      - sed 's/🚀/»/g; s/⭐⭐⭐/[Profi]/g; s/⭐⭐/[Fortgeschritten]/g; s/⭐/[Einstieg]/g; s/🎯/*/g; s/💡/Tipp:/g' AUFGABE.md | pandoc -o {{.DOCS_DIR}}/AUFGABE.pdf {{.PANDOC_OPTS}}
+
+  pdf:cheatsheet:
+    desc: CHEATSHEET.md als PDF generieren
+    sources:
+      - CHEATSHEET.md
+    generates:
+      - "{{.DOCS_DIR}}/CHEATSHEET.pdf"
+    cmds:
+      - mkdir -p {{.DOCS_DIR}}
+      - sed 's/📋//g; s/💡/Tipp:/g; s/→/->/g' CHEATSHEET.md | pandoc -o {{.DOCS_DIR}}/CHEATSHEET.pdf {{.PANDOC_OPTS}}

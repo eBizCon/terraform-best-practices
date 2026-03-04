@@ -11,7 +11,8 @@ Dieses Repository dient als **Lern- und Referenzprojekt** für den Azure Cloud M
 Jedes Sample ist **eigenständig lauffähig** – einfach in den Ordner wechseln und `terraform apply`.
 
 ```
-🌐 samples/appservice/     App Service Plan + Linux Web App + Monitoring + Autoscaling
+⚡ samples/quickstart/      Alles in einer Datei – minimaler Einstieg
+🌐 samples/appservice/     App Service Plan + Linux Web App + Monitoring + Autoscaling (Zielbild)
 🖥️  samples/vm/             Virtual Network + NSG + Linux VM
 📦 samples/storage/         Storage Account + Blob Container
 ```
@@ -39,7 +40,10 @@ tf-best-practice/
 │       ├── main.tf / variables.tf / outputs.tf / README.md
 │
 └── 📂 samples/                          ← Eigenständige Beispiel-Konfigurationen
-    ├── 📂 appservice/                   ← cd hier → terraform apply → App läuft
+    ├── 📂 quickstart/                   ← Minimaler Einstieg: alles in einer Datei
+    │   ├── main.tf                      ← Provider + Variablen + Ressourcen + Outputs
+    │   └── terraform.tfvars.example
+    ├── 📂 appservice/                   ← Zielbild: sauber strukturiert + Module
     │   ├── versions.tf / providers.tf
     │   ├── variables.tf / locals.tf
     │   ├── main.tf / outputs.tf
@@ -60,7 +64,7 @@ tf-best-practice/
 
 ## 🧭 Roter Faden – Lesereihenfolge
 
-Am besten mit dem **App Service Sample** starten – es ist das einfachste Szenario.
+Am besten mit dem **Quickstart** starten und dann zum **App Service Sample** übergehen.
 
 ### Teil 1: Grundlagen (am Beispiel `samples/appservice/`)
 
@@ -146,15 +150,15 @@ Am besten mit dem **App Service Sample** starten – es ist das einfachste Szena
 - Eine Azure Subscription
 - Ein SSH-Schlüsselpaar (nur für VM-Sample)
 
-### Beispiel: App Service deployen
+### Quickstart: App Service in 2 Minuten
 
 ```bash
 # 1. Bei Azure anmelden
 az login
 az account set --subscription "DEINE-SUBSCRIPTION-ID"
 
-# 2. In das Sample-Verzeichnis wechseln
-cd samples/appservice
+# 2. In das Quickstart-Verzeichnis wechseln
+cd samples/quickstart
 
 # 3. Konfiguration vorbereiten
 cp terraform.tfvars.example terraform.tfvars
@@ -182,6 +186,7 @@ terraform destroy
 ### Andere Samples
 
 ```bash
+cd samples/appservice  # Zielbild: strukturiert + modular
 cd samples/vm          # VM im VNet
 cd samples/storage     # Storage Account
 ```

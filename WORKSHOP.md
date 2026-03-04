@@ -2,7 +2,7 @@
 
 Dieser Workshop führt dich durch die Grundlagen von Terraform anhand eines realen Azure-Beispiels. Jede Station erklärt ein Kernkonzept – am Ende hast du eine vollständige, **modular aufgebaute** Infrastruktur in Azure deployt.
 
-> **Projektstruktur:** Die Module liegen in `modules/`, die Samples in `samples/`. Die Beispiele nutzen `samples/appservice/` als primäres Szenario.
+> **Projektstruktur:** Die Module liegen in `modules/`, die Samples in `samples/`. Für den Einstieg gibt es `samples/quickstart/` (alles in einer Datei), als Zielbild dient `samples/appservice/` (sauber strukturiert + Module).
 
 > **Dauer:** ca. 2–3 Stunden  
 > **Voraussetzungen:** Azure CLI installiert, Azure Subscription vorhanden, Grundkenntnisse in der Kommandozeile
